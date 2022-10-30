@@ -38,16 +38,15 @@ yarn
 # Update .default.env name
 mv .default.env .env
 
-
+# Initiate database tables
+npx prisma format
+npx prisma generate
+npx prisma migrate dev
 ```
 
-# 3. Start coding
-
-
-Stripe webhook setup
-
--   Install Stripe CLI: `brew install stripe/stripe-cli/stripe`
--   Login to Stripe: `stripe login`
--   Forward webhooks to your local machine: `stripe listen --forward-to http://localhost:3000/api/stripe-webhook`
--   Trigger event, ex: `stripe trigger subscription_schedule.canceled`
-    -   Optional: override customerId: `stripe trigger subscription_schedule.canceled --add subscription_schedule.canceled:customer=cus_LTTtUOyKZzEhhn`
+# 4. Start server
+```bash
+# Start the server and open the development site!
+yarn dev
+open http://localhost:3000
+```
