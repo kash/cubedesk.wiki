@@ -12,6 +12,9 @@ brew install redis
 brew services start postgresql@14
 brew services start redis
 
+# Start redis server
+brew services start redis
+
 # Create database user
 sudo -u postgres createuser -s root -P
 
